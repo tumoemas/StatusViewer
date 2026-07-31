@@ -1,0 +1,8 @@
+name=Status Viewer
+id=StatusViewer
+description=Display internal player stats in real time.Press F7 to open or close the status panel.
+poster=poster.png
+
+author=tumoemas
+homepage=https://github.com/tumoemas/StatusViewer
+modversion=0.1.0
