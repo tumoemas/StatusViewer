@@ -46,15 +46,43 @@ local function destroyPanel()
 end
 
 --------------------------------------------------
--- Toggle
+-- Theme Cycle
+--------------------------------------------------
+
+local themeCycle = {
+    "Default",
+    "Green",
+    "Red"
+}
+
+local themeIndex = 1
+
+--------------------------------------------------
+-- Toggle + Theme Cycle
 --------------------------------------------------
 
 function StatusViewer.toggle()
 
+    -- If panel is visible, hide it
     if panel then
+
         destroyPanel()
-    else
-        createPanel()
+
+        return
+
+    end
+
+    -- Apply current theme
+    StatusViewerConfig.Theme = themeCycle[themeIndex]
+
+    -- Show panel
+    createPanel()
+
+    -- Move to next theme for the next opening
+    themeIndex = themeIndex + 1
+
+    if themeIndex > #themeCycle then
+        themeIndex = 1
     end
 
 end

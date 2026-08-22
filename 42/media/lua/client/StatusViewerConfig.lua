@@ -49,7 +49,7 @@ StatusViewerConfig.Layout = {
 -- Color Themes
 --------------------------------------------------
 
-StatusViewerConfig.Theme = "Green"
+StatusViewerConfig.Theme = "Default"
 
 StatusViewerConfig.Themes = {
 
