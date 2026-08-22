@@ -31,14 +31,56 @@ local statusViewerKey = statusViewerOptions:addKeyBind(
 local panel = nil
 
 --------------------------------------------------
+-- Position Saving
+--------------------------------------------------
+
+local function getSavedPosition()
+
+    local player = getPlayer()
+
+    if not player then
+        return nil, nil
+    end
+
+    local modData = player:getModData()
+
+    return modData.StatusViewerX, modData.StatusViewerY
+
+end
+
+local function savePanelPosition()
+
+    if not panel then
+        return
+    end
+
+    local player = getPlayer()
+
+    if not player then
+        return
+    end
+
+    local modData = player:getModData()
+
+    modData.StatusViewerX = panel:getX()
+    modData.StatusViewerY = panel:getY()
+
+end
+
+--------------------------------------------------
 -- Create Panel
 --------------------------------------------------
 
 local function createPanel()
 
+    local savedX, savedY = getSavedPosition()
+
+    local x = savedX or StatusViewerConfig.Window.DefaultX
+    local y = savedY or StatusViewerConfig.Window.DefaultY
+
     panel = StatusViewerUI:new(
-        StatusViewerConfig.Window.DefaultX,
-        StatusViewerConfig.Window.DefaultY,
+        x,
+        y,
         StatusViewerConfig.Window.Width,
         StatusViewerConfig.Window.Height
     )
@@ -55,8 +97,12 @@ end
 local function destroyPanel()
 
     if panel then
+
+        savePanelPosition()
+
         panel:removeFromUIManager()
         panel = nil
+
     end
 
 end
