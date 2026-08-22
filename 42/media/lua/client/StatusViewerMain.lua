@@ -12,6 +12,22 @@ require "StatusViewerUI"
 
 StatusViewer = {}
 
+--------------------------------------------------
+-- Configurable Keybind
+--------------------------------------------------
+
+local statusViewerOptions = PZAPI.ModOptions:create(
+    "StatusViewer",
+    "Status Viewer"
+)
+
+local statusViewerKey = statusViewerOptions:addKeyBind(
+    "ToggleStatusViewer",
+    "Status Viewer",
+    Keyboard.KEY_F7,
+    "Toggle Status Viewer"
+)
+
 local panel = nil
 
 --------------------------------------------------
@@ -93,7 +109,7 @@ end
 
 local function onKeyPressed(key)
 
-    if key == Keyboard.KEY_F7 then
+    if key == statusViewerKey:getValue() then
         StatusViewer.toggle()
     end
 
