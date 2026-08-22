@@ -82,9 +82,55 @@ end
 
 local function drawStat(panel, name, value, y)
 
+    local layout = StatusViewerConfig.Layout
+
+    local barX = layout.MarginLeft + 75
+    local barY = y + 3
+    local barWidth = 100
+    local barHeight = 8
+
+    -- Label
     panel:drawText(
-        string.format("%-10s : %3.0f%%", name, value * 100),
-        StatusViewerConfig.Layout.MarginLeft,
+        name,
+        layout.MarginLeft,
+        y,
+        1,
+        1,
+        1,
+        1,
+        UIFont.Small
+    )
+
+    -- Background
+    panel:drawRect(
+        barX,
+        barY,
+        barWidth,
+        barHeight,
+        0.35,
+        0.3,
+        0.3,
+        0.3
+    )
+
+    -- Value
+    local fillWidth = barWidth * math.max(0, math.min(1, value))
+
+    panel:drawRect(
+        barX,
+        barY,
+        fillWidth,
+        barHeight,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+    )
+
+    -- Percentage
+    panel:drawText(
+        string.format("%3.0f%%", value * 100),
+        barX + barWidth + 8,
         y,
         1,
         1,
