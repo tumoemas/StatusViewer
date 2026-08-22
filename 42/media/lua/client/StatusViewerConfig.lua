@@ -4,7 +4,7 @@ StatusViewerConfig = {}
 -- Mod Information
 --------------------------------------------------
 
-StatusViewerConfig.Version = "0.2.1"
+StatusViewerConfig.Version = "0.3.0"
 
 --------------------------------------------------
 -- Window
