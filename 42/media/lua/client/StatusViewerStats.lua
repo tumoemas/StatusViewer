@@ -39,48 +39,83 @@ end
 function StatusViewerStats.getThirst()
 
     local stats = getStats()
-    return stats and stats:getThirst() or 0
+
+    if not stats then
+        return 0
+    end
+
+    return stats:get(CharacterStat.THIRST)
 
 end
 
 function StatusViewerStats.getHunger()
 
     local stats = getStats()
-    return stats and stats:getHunger() or 0
+
+    if not stats then
+        return 0
+    end
+
+    return stats:get(CharacterStat.HUNGER)
 
 end
 
 function StatusViewerStats.getFatigue()
 
     local stats = getStats()
-    return stats and stats:getFatigue() or 0
+
+    if not stats then
+        return 0
+    end
+
+    return stats:get(CharacterStat.FATIGUE)
 
 end
 
 function StatusViewerStats.getEndurance()
 
     local stats = getStats()
-    return stats and stats:getEndurance() or 0
+
+    if not stats then
+        return 0
+    end
+
+    return stats:get(CharacterStat.ENDURANCE)
 
 end
 
 function StatusViewerStats.getPanic()
 
     local stats = getStats()
-    return stats and stats:getPanic() or 0
+
+    if not stats then
+        return 0
+    end
+
+    return stats:get(CharacterStat.PANIC) / 100
 
 end
 
 function StatusViewerStats.getPain()
 
     local body = getBodyDamage()
-    return body and body:getOverallBodyPain() or 0
+
+    if not body then
+        return 0
+    end
+
+    return body:getOverallBodyPain() / 100
 
 end
 
 function StatusViewerStats.getSickness()
 
     local stats = getStats()
-    return stats and stats:getSickness() or 0
+
+    if not stats then
+        return 0
+    end
+
+    return stats:get(CharacterStat.SICKNESS) / 100
 
 end
