@@ -101,31 +101,34 @@ local function drawStat(panel, name, value, y)
         UIFont.Small
     )
 
-    -- Background
-    panel:drawRect(
-        barX,
-        barY,
-        barWidth,
-        barHeight,
-        0.35,
-        0.3,
-        0.3,
-        0.3
-    )
+-- Theme
+local theme = StatusViewerConfig.Themes[StatusViewerConfig.Theme]
 
-    -- Value
-    local fillWidth = barWidth * math.max(0, math.min(1, value))
+-- Background
+panel:drawRect(
+    barX,
+    barY,
+    barWidth,
+    barHeight,
+    theme.BarBackground.A,
+    theme.BarBackground.R,
+    theme.BarBackground.G,
+    theme.BarBackground.B
+)
 
-    panel:drawRect(
-        barX,
-        barY,
-        fillWidth,
-        barHeight,
-        0.8,
-        0.8,
-        0.8,
-        0.8
-    )
+-- Value
+local fillWidth = barWidth * math.max(0, math.min(1, value))
+
+panel:drawRect(
+    barX,
+    barY,
+    fillWidth,
+    barHeight,
+    theme.BarFill.A,
+    theme.BarFill.R,
+    theme.BarFill.G,
+    theme.BarFill.B
+)
 
     -- Percentage
     panel:drawText(

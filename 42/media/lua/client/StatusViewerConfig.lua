@@ -4,7 +4,7 @@ StatusViewerConfig = {}
 -- Mod Information
 --------------------------------------------------
 
-StatusViewerConfig.Version = "0.1.0"
+StatusViewerConfig.Version = "0.2.0"
 
 --------------------------------------------------
 -- Window
@@ -44,4 +44,61 @@ StatusViewerConfig.Layout = {
     Padding = 10,
 
     MarginLeft = 10
+}
+--------------------------------------------------
+-- Color Themes
+--------------------------------------------------
+
+StatusViewerConfig.Theme = "Green"
+
+StatusViewerConfig.Themes = {
+
+    Default = {
+        BarBackground = {
+            R = 0.3,
+            G = 0.3,
+            B = 0.3,
+            A = 0.35,
+        },
+
+        BarFill = {
+            R = 0.8,
+            G = 0.8,
+            B = 0.8,
+            A = 0.8,
+        },
+    },
+
+    Green = {
+        BarBackground = {
+            R = 0.15,
+            G = 0.25,
+            B = 0.15,
+            A = 0.35,
+        },
+
+        BarFill = {
+            R = 0.3,
+            G = 0.8,
+            B = 0.3,
+            A = 0.8,
+        },
+    },
+
+    Red = {
+        BarBackground = {
+            R = 0.25,
+            G = 0.15,
+            B = 0.15,
+            A = 0.35,
+        },
+
+        BarFill = {
+            R = 0.8,
+            G = 0.3,
+            B = 0.3,
+            A = 0.8,
+        },
+    },
+
 }
